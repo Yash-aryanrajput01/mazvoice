@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.vscode/
+.idea/
+tmp/
+*.pem
+*.key
+*.pfx
+*credentials*.json
+*client_secret*.json
+*token*.json
+Thumbs.db
