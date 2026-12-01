@@ -87,7 +87,8 @@ aside { display: grid; gap: 16px; }
 .privacy h3 { font-size: 17px; margin-bottom: 5px; }
 .textButton { background: transparent; border: 0; padding: 8px 0; min-height: 36px; margin-top: 4px; font-size: 14px; font-weight: 650; color: #216a59; }
 .textButton:disabled { opacity: .6; }
-footer { display: flex; align-items: center; justify-content: space-between; padding-block: 19px; margin-top: 28px; border-top: 1px solid #d3e0db; font-size: 13px; color: #506760; }
+footer { padding-block: 19px; margin-top: 28px; border-top: 1px solid #d3e0db; }
+.footerMeta { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #506760; }
 footer span:first-child { font-weight: 700; }
 .amount { display: grid; gap: 6px; padding: 22px; margin: 16px 0; background: #e8f5ee; color: #185e4e; border-radius: 10px; }
 .amount strong { font-size: 44px; letter-spacing: -.045em; }
@@ -132,7 +133,7 @@ dialog::backdrop { background: #152f36a8; }
   .panelTop { padding: 12px 16px; }
   .panelBody,.demoBody,.privacy { padding: 17px; }
   aside { grid-template-columns: 1fr; }
-  footer { gap: 10px; font-size: 12px; }
+  .footerMeta { gap: 10px; font-size: 12px; }
   footer span:last-child { text-align: right; }
   .actions button { flex-grow: 1; }
 }

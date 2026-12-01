@@ -1,6 +1,5 @@
-import { useState } from 'react'
-import { Mic, MicOff, Square, Volume2 } from 'lucide-react'
-import { useVoice, locale } from '../services/speech'
+import { Mic, MicOff, Square } from 'lucide-react'
+import { useVoice } from '../services/speech'
 import type { Language, Translate } from '../utils/wages'
 
 type Props = { lang: Language, t: Translate, onWords: (text: string) => void, compact?: boolean }
@@ -26,22 +25,3 @@ export function VoiceInput({ lang, t, onWords, compact }: Props) {
     <small role="status">{voice.interim || message}</small>
   </div>
 }
-
-export function ReadAloud({ lang, t, text }: { lang: Language, t: Translate, text: string }) {
-  const [error, setError] = useState(false)
-  function read() {
-    if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
-      setError(true)
-      return
-    }
-    const utterance = new SpeechSynthesisUtterance(text)
-    utterance.lang = locale(lang)
-    utterance.onerror = e => setError(!['canceled', 'interrupted'].includes(e.error))
-    setError(false)
-    window.speechSynthesis.cancel()
-    window.speechSynthesis.speak(utterance)
-  }
-  return <div className="reader"><button type="button" className="iconbtn" title={t('Read aloud', 'सुनें', 'Sunein')} aria-label={t('Read aloud', 'सुनें', 'Sunein')} onClick={read}><Volume2 size={19}/></button>
-    {error && <small role="status">{t('Read-aloud unavailable.', 'पढ़कर सुनाना उपलब्ध नहीं।', 'Read-aloud available nahi hai.')}</small>}</div>
-}
-

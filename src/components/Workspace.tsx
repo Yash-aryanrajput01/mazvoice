@@ -1,13 +1,47 @@
-import { AudioLines, Check, ChevronDown, FileText, FlaskConical, Globe2, LockKeyhole, RotateCcw, ShieldCheck } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { AudioLines, Check, ChevronDown, FileText, FlaskConical, Globe2, LockKeyhole, Menu, RotateCcw, ShieldCheck, X } from 'lucide-react'
+import type { Section } from '../content/rights'
 import type { Language, Translate } from '../utils/wages'
+import { SiteNavigation } from './Rights'
+import { ReadAloud } from './ReadAloud'
 
-export function Topbar({ lang, t, setLang }: { lang: Language, t: Translate, setLang: (lang: Language) => void }) {
-  return <header className="topbar"><div className="wrap topinner">
-    <div className="brand"><img src="/voice.svg" width="38" height="38" alt=""/><span>Maz<span>Voice</span></span></div>
-    <div className="lang"><Globe2 size={17}/><select aria-label="Language / भाषा" value={lang} onChange={e => setLang(e.target.value as Language)}>
-      <option>English</option><option>हिन्दी</option><option>Hinglish</option></select><ChevronDown size={15}/></div>
-    <span className="headPrivacy"><LockKeyhole size={15}/>{t('Local workspace', 'स्थानीय कार्यक्षेत्र', 'Local workspace')}</span>
-  </div></header>
+export function Topbar({ active, lang, t, setLang }: {
+  active: Section, lang: Language, t: Translate, setLang: (lang: Language) => void,
+}) {
+  const [open, setOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    function closeMenu() { setOpen(false) }
+    window.addEventListener('hashchange', closeMenu)
+    return () => window.removeEventListener('hashchange', closeMenu)
+  }, [])
+  const label = open ? t('Close navigation menu', 'नेविगेशन मेनू बंद करें', 'Menu band karein')
+    : t('Open navigation menu', 'नेविगेशन मेनू खोलें', 'Menu kholein')
+  return <header className="topbar" onKeyDown={event => {
+    if (open && event.key === 'Escape') {
+      event.preventDefault()
+      setOpen(false)
+      menuButton.current?.focus()
+    }
+  }}>
+    <div className="wrap topinner">
+      <a className="brand" href="#home" aria-label={t('MazVoice home', 'MazVoice होम', 'MazVoice home')} onClick={() => setOpen(false)}>
+        <img src="/voice.svg" width="38" height="38" alt=""/><span>Maz<span>Voice</span></span>
+      </a>
+      <div className="lang"><Globe2 size={17}/><select aria-label="Language / भाषा" value={lang} onChange={e => setLang(e.target.value as Language)}>
+        <option>English</option><option>हिन्दी</option><option>Hinglish</option></select><ChevronDown size={15}/></div>
+      <span className="headPrivacy"><LockKeyhole size={15}/>{t('Local workspace', 'स्थानीय कार्यक्षेत्र', 'Local workspace')}</span>
+      <button className="mobileMenuButton" type="button" ref={menuButton} aria-label={label}
+        aria-controls="site-navigation" aria-expanded={open} onClick={() => setOpen(current => !current)}>
+        {open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
+      </button>
+    </div>
+    <SiteNavigation active={active} lang={lang} open={open} onNavigate={section => {
+      if (!open) return
+      setOpen(false)
+      if (section === active) menuButton.current?.focus()
+    }}/>
+  </header>
 }
 
 function Soundwave() {
@@ -25,12 +59,12 @@ function Soundwave() {
   </svg>
 }
 
-export function Hero({ t }: { t: Translate }) {
+export function Hero({ t, lang }: { t: Translate, lang: Language }) {
   return <section className="hero"><Soundwave/><div className="heroCopy">
     <span className="heroLabel"><AudioLines size={17}/>{t('Worker assistance', 'श्रमिक सहायता', 'Worker assistance')}</span>
     <h1>{t('Your voice, your rights.', 'आपकी आवाज़, आपका हक़।', 'Aapki awaaz, aapka haq.')}</h1>
     <p>{t('Talk through a wage issue and prepare a report in your own words.', 'अपनी मज़दूरी की समस्या बताएँ और अपने शब्दों में रिपोर्ट तैयार करें।', 'Apni mazdoori ki baat batayein aur apne shabdon mein report banayein.')}</p>
-  </div></section>
+  </div><div className="heroVoice"><ReadAloud lang={lang} t={t} clip="welcome"/></div></section>
 }
 
 export function Progress({ labels, step, go }: { labels: string[], step: number, go: (i: number) => void }) {

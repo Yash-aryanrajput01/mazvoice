@@ -42,6 +42,30 @@ To serve the production files locally, stop the development server and run `npm 
 4. Generate the report, review the evidence checklist, then download a UTF-8 text file or select **Print / Save PDF**. The report includes the date, description, calculation basis, entered work details and general next steps.
 5. Reload to resume the local draft. Use **Reset draft** on shared devices. Downloads and printed copies are managed separately by the worker.
 
+## Employee rights guides
+
+The navigation includes Home, Help Desk, Labour Law, How to, Employees News, RTI Act and About. The guides cover salaried private employees, contract staff and daily-wage workers. Choose English, हिन्दी or Hinglish to switch the navigation, guide text and browser narration. Each guide can be bookmarked using its URL. Narration depends on the available browser voices, and Hinglish pronunciation can vary.
+
+Employees News contains selected official notices with publication or reference dates and links to check for newer updates. The complaint and RTI guides explain where to look and what to prepare. Submissions take place through the relevant official channels.
+
+## Prepare a wage complaint email
+
+Generate a report, then open **Prepare a complaint email** on the report screen. Enter a name, review the suggested subject and optionally add an employer or contractor. Copy the subject and body into your own email. The draft uses the report’s calculation, dates and checked evidence. The name, employer and email subject stay in the open form rather than the saved wage draft. Use the official phone contacts and the **How to** guide to confirm which office handles the case and how to file.
+
+## Hindi and English narration
+
+Use the speaker buttons to hear the welcome, questions, wage calculation explanation, report, complaint form, phone contacts and rights guides in the selected language. English and Hindi use bundled ElevenLabs clips when present. Browser voices handle Hinglish and provide fallback when a clip is missing. Personal wage figures are spoken only by a matching on-device voice, when available.
+
+To produce the public clips, set `ELEVENLABS_API_KEY` in the ignored local `.env` file or in the shell environment. You can optionally set `ELEVENLABS_VOICE_EN` and `ELEVENLABS_VOICE_HI` to your own voice IDs. Preview the list size or try just the Hindi welcome before generating every clip:
+
+```sh
+npm run narration:generate -- --dry-run
+npm run narration:generate -- --clip welcome --language hi
+npm run narration:generate
+```
+
+Generation sends only built-in narration scripts to ElevenLabs. It uses account credits and writes MP3 files under `public/narration/`. Check your ElevenLabs plan’s usage rights and attribution requirements before distributing clips. Rebuild the app or Docker image to include them. Changes to a script get a new audio filename, so app text falls back to browser narration until its new clip is ready. Running and deploying MazVoice requires no ElevenLabs key.
+
 ## How the estimate works
 
 | Sample input or result | Value |

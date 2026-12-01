@@ -1,0 +1,22 @@
+.complaintEmail { border-top: 1px solid #dbe4df; margin-top: 26px; padding-top: 22px; }
+.complaintEmail h3, .complaintContacts :is(h2, h4) { display: flex; align-items: center; gap: 8px; }
+.complaintEmail h3 svg, .complaintContacts :is(h2, h4) svg { flex-shrink: 0; color: #087768; }
+.complaintEmail > p { margin: 6px 0 16px; }
+.complaintFields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.complaintEmail label { display: grid; gap: 6px; font-size: 14px; font-weight: 650; margin-bottom: 12px; }
+.complaintEmail label input { width: 100%; min-height: 44px; border: 1px solid #bfceca; border-radius: 8px; padding: 10px 12px; color: #213f45; background: #fff; }
+.complaintEmail .actions { margin-top: 8px; }
+.complaintPreview { margin-top: 18px; }
+.complaintPreview textarea { background: #f6faf7; font-weight: 400; }
+.copyFeedback { margin-top: 8px; }
+.complaintContacts { border-radius: 10px; background: #edf5f1; padding: 16px; margin-top: 20px; }
+.complaintContacts :is(h2, h4) { margin: 0; }
+.siteFooter .complaintContacts { margin: 0 0 19px; }
+.siteFooter .complaintContacts h2 { font-size: 20px; }
+.complaintContacts ul { margin: 8px 0; padding-left: 20px; }
+.complaintContacts li + li { margin-top: 8px; }
+.complaintContacts a { color: #006559; font-weight: 650; text-underline-offset: 3px; }
+.complaintContacts a[href^='tel:'] { white-space: nowrap; }
+.complaintLinks { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; }
+@media(max-width: 550px) { .complaintFields { grid-template-columns: 1fr; gap: 0; } }
+

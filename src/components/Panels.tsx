@@ -1,6 +1,8 @@
 import { useState, type Dispatch, type SetStateAction } from 'react'
 import { Keyboard } from 'lucide-react'
-import { ReadAloud, VoiceInput } from './VoiceInput'
+import { VoiceInput } from './VoiceInput'
+import { ReadAloud } from './ReadAloud'
+import { describeCopy, questionHint } from '../content/narration'
 import { detailLabels, fieldError, fields, questions, translate, type Draft } from '../utils/wages'
 import { spokenNumber } from '../utils/dictation'
 export { default as CalculationPanel } from './Calculation'
@@ -14,14 +16,13 @@ type Props = {
 export function DescriptionPanel({ draft, setDraft, go }: Props) {
   const t = translate(draft.lang)
   const [error, setError] = useState(false)
-  const prompt = t('Tell us what happened', 'बताएँ क्या हुआ', 'Batayein kya hua')
-  const intro = t('Speak in your own words, or type your wage issue below.', 'अपनी बात बोलें या नीचे अपनी मज़दूरी की समस्या लिखें।', 'Apne shabdon mein bolein, ya neeche mazdoori ki dikkat likhein.')
+  const { title: prompt, intro } = describeCopy(t)
   return <form onSubmit={event => {
     event.preventDefault()
     if (!draft.issue.trim()) { setError(true); document.getElementById('issue')?.focus(); return }
     go(1)
   }}>
-    <div className="panelTitle"><h2>{prompt}</h2><ReadAloud lang={draft.lang} t={t} text={prompt + '. ' + intro}/></div>
+    <div className="panelTitle"><h2>{prompt}</h2><ReadAloud lang={draft.lang} t={t} clip="describe"/></div>
     <p className="intro">{intro}</p>
     <VoiceInput lang={draft.lang} t={t} onWords={words => setDraft(current => ({ ...current, issue: [current.issue, words].filter(Boolean).join(' ').slice(0, 4000) }))}/>
     <label className="fieldLabel" htmlFor="issue"><Keyboard size={17}/>{t('Your description', 'आपका विवरण', 'Aapka description')}</label>
@@ -39,12 +40,9 @@ export function DetailsPanel({ draft, setDraft, go }: Props) {
   const field = fields[i]
   const prompt = questions(t)[i]
   const label = detailLabels(t)[i]
-  const optional = i >= 3
   const [attempted, setAttempted] = useState(false)
   const error = attempted ? fieldError(field, draft.answers, t) : ''
-  const hint = field === 'received' ? t('Optional. Leave blank to use days paid × daily wage. Enter 0 if you received nothing.', 'वैकल्पिक। खाली छोड़ने पर भुगतान के दिन × मज़दूरी ली जाएगी। कुछ न मिला हो तो 0 लिखें।', 'Optional. Blank par paid din × daily wage use hoga. Kuch nahi mila toh 0 likhein.')
-    : optional ? t('Optional. You can leave this blank.', 'वैकल्पिक। इसे खाली छोड़ सकते हैं।', 'Optional. Ise blank chhod sakte hain.')
-    : t('Confirm this answer before continuing.', 'आगे बढ़ने से पहले उत्तर जाँच लें।', 'Aage badhne se pehle answer check karein.')
+  const hint = questionHint(field, t)
   function update(value: string) {
     setDraft(current => ({ ...current, answers: { ...current.answers, [field]: value.slice(0, 200) } }))
   }
@@ -59,7 +57,7 @@ export function DetailsPanel({ draft, setDraft, go }: Props) {
   }
   return <form onSubmit={e => { e.preventDefault(); advance() }}>
     <span className="eyebrow">{t('Question', 'सवाल', 'Sawaal')} {i + 1} / {fields.length}</span>
-    <div className="panelTitle"><h2>{prompt}</h2><ReadAloud lang={draft.lang} t={t} text={prompt + ' ' + hint}/></div>
+    <div className="panelTitle"><h2>{prompt}</h2><ReadAloud lang={draft.lang} t={t} clip={`question-${field}`}/></div>
     <p className="intro">{hint}</p>
     <VoiceInput lang={draft.lang} t={t} compact onWords={words => update(i < 4 ? spokenNumber(words) : words)}/>
     <label className="fieldLabel" htmlFor="answer">{label}</label>

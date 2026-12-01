@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { stopNarration } from './speech-playback'
 import type { Language } from '../utils/wages'
 
 type RecognitionResult = { isFinal: boolean, 0: { transcript: string } }
@@ -30,12 +31,11 @@ export function useVoice(lang: Language, onWords: (text: string) => void) {
     const instance = current.current
     current.current = null
     instance?.abort()
-    window.speechSynthesis?.cancel()
   }, [])
 
   function listen() {
     if (!Constructor || current.current) return
-    window.speechSynthesis?.cancel()
+    stopNarration()
     const instance = new Constructor()
     current.current = instance
     instance.lang = locale(lang)
