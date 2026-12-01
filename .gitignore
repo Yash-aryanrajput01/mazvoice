@@ -15,3 +15,5 @@ tmp/
 *client_secret*.json
 *token*.json
 Thumbs.db
+submission/*.mp4
+submission/*.pdf
